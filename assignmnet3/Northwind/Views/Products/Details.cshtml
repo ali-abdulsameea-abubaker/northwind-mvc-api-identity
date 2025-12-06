@@ -1,0 +1,44 @@
+﻿@model NorthwindMVC.Models.Product
+
+<h2>@Model.ProductName</h2>
+
+<br>
+
+<table class="table">
+    <tr>
+        <th>Supplier id</th>
+        <td>@Model.SupplierId</td>
+    </tr>
+    <tr>
+        <th>Category</th>
+        <td>@ViewBag.CategoryName</td>
+    </tr>
+    <tr>
+        <th>Quantity Per Unit</th>
+        <td>@Model.QuantityPerUnit</td>
+    </tr>
+    <tr>
+        <th>Unit Price</th>
+        <td>@Model.UnitPrice.ToString("C")</td>
+    </tr>
+    <tr>
+        <th>In Stock</th>
+        <td>@Model.UnitsInStock</td>
+    </tr>
+    <tr>
+        <th>On Order</th>
+        <td>@Model.UnitsOnOrder</td>
+    </tr>
+    <tr>
+        <th>Reorder Level</th>
+        <td>@Model.ReorderLevel</td>
+    </tr>
+    <tr>
+        <th>Discontinued</th>
+        <td>
+            <input type="checkbox" disabled="disabled" @(Model.Discontinued ? "checked" : "") />
+        </td>
+    </tr>
+</table>
+
+<a href="@Url.Action("Index", "Products")">Back to List</a>

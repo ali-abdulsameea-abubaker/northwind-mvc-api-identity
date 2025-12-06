@@ -1,0 +1,64 @@
+﻿@model List<NorthwindMVC.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+    var categories = ViewBag.Categories as List<NorthwindMVC.Models.Category>;
+}
+
+<!-- Category Dropdown -->
+<form method="get">
+    <label>Category:</label>
+
+    <select name="categoryId" onchange="this.form.submit()">
+       
+        <option value="">All Categories</option>
+        @foreach (var category in categories)
+        {
+            <option value="@category.CategoryId">@category.CategoryName</option>
+        }
+    </select>
+</form>
+
+<br/>
+
+<h1>Products</h1>
+
+
+
+<!-- Products Table -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Unit Price</th>
+            <th>In Stock</th>
+            <th>On Order</th>
+           
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var product in Model)
+            {
+                <tr>
+                   
+                    <td>
+                        <a href="@Url.Action("Details", "Products", new { id = product.ProductId })">
+                            @product.ProductName
+                        </a>
+                    </td>
+                    <td>@product.UnitPrice.ToString("C")</td>
+                    <td>@product.UnitsInStock</td>
+                    <td>@product.UnitsOnOrder</td>
+                    
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5">No products found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
